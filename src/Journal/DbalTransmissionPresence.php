@@ -9,13 +9,12 @@ use Doctrine\DBAL\Connection;
 final readonly class DbalTransmissionPresence implements TransmissionPresenceInterface
 {
     public function __construct(
-        public Connection $connection,
+        private Connection $connection,
     ) {
     }
 
     public function exists(): bool
     {
-        // No effect yet: the query is not run.
-        return false;
+        return false !== $this->connection->fetchOne('SELECT 1 FROM ' . DbalTransmissionJournal::TABLE . ' LIMIT 1');
     }
 }

@@ -1,0 +1,6 @@
+tmonier_einvoice:
+    health:
+        transmitter:
+            configured: "A transmitter is configured"
+            idle: "No transmitter configured, and no invoice to transmit yet"
+            not_configured: "No transmitter configured: invoices are logged as not transmitted"

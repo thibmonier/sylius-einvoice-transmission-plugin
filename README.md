@@ -106,6 +106,18 @@ A send whose status is `error` can be sent again. Give the plugin a service that
 - No admin screen, no directory lookup, no e-reporting.
 - The plugin is a technical building block. It is not legal or tax advice and has no regulatory value by itself.
 
+## Health probe
+
+If [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) is installed, the plugin shows one probe in the **Plugins** category of the health page, the dashboard and `tmonier:health:check`. The health plugin is only suggested: without it nothing is loaded and nothing changes.
+
+| Identifier | Measures | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `einvoice.transmitter` | configuration only: is the transmitter still the null adapter, and is at least one invoice logged | a real transmitter, or the null adapter with an empty log | the null adapter with at least one invoice logged (`not_transmitted`) | never |
+
+- Read-only: the only query is an existence test on the log (`LIMIT 1`), no count by status, no migration, no index.
+- The summary carries no parameter. There is no action link: the plugin has no administration page.
+- A probe whose query fails answers `unknown` (the cause goes to the log, not to the page).
+
 ## Development
 
 The test application is configured by `phpunit.xml.dist` and by the environment, not by `tests/TestApplication/.env*` files. `phpunit` works without any variable once MySQL runs on port 3351; for the console commands, export them:

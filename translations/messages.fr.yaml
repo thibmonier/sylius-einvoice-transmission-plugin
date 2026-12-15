@@ -1,0 +1,6 @@
+tmonier_einvoice:
+    health:
+        transmitter:
+            configured: "Un transmetteur est configuré"
+            idle: "Aucun transmetteur configuré, et aucune facture à transmettre pour l'instant"
+            not_configured: "Aucun transmetteur configuré : les factures sont journalisées comme non transmises"
