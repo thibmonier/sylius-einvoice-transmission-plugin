@@ -14,10 +14,22 @@ use Symfony\Component\DependencyInjection\Reference;
 use Tmonier\SyliusEinvoiceTransmissionPlugin\Journal\TransmissionJournalInterface;
 use Tmonier\SyliusEinvoiceTransmissionPlugin\Transmission\InvoiceTransmissionHandler;
 use Tmonier\SyliusEinvoiceTransmissionPlugin\Transmission\RelaunchTransmissionHandler;
+use Tmonier\SyliusPlatformHealthPlugin\Health\HealthCheckInterface;
 
 final class TmonierSyliusEinvoiceTransmissionExtension extends Extension implements PrependExtensionInterface
 {
     use PrependDoctrineMigrationsTrait;
+
+    /** @var \Closure(string): bool */
+    private readonly \Closure $interfaceExists;
+
+    /**
+     * @param (\Closure(string): bool)|null $interfaceExists
+     */
+    public function __construct(?\Closure $interfaceExists = null)
+    {
+        $this->interfaceExists = $interfaceExists ?? interface_exists(...);
+    }
 
     public function getAlias(): string
     {
@@ -35,6 +47,11 @@ final class TmonierSyliusEinvoiceTransmissionExtension extends Extension impleme
         $loader->load('services.php');
 
         $container->setAlias('tmonier_einvoice.transmitter', $config['transmitter']);
+
+        // HealthCheckInterface::class is only a string here: it does not load the interface, so a shop without the health plugin never hits a fatal error.
+        if (($this->interfaceExists)(HealthCheckInterface::class)) {
+            $loader->load('health_checks.php');
+        }
 
         if (null !== $config['document_provider']) {
             $container->setAlias('tmonier_einvoice.document_provider', $config['document_provider']);

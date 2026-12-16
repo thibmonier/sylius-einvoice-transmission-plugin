@@ -106,6 +106,18 @@ Un envoi au statut `error` peut être renvoyé. Fournissez un service qui rend l
 - Pas d'écran d'administration, pas de consultation d'annuaire, pas d'e-reporting.
 - Le plugin est une brique technique. Il ne constitue ni un conseil juridique ni un conseil fiscal et n'a aucune valeur réglementaire par lui-même.
 
+## Sonde de santé
+
+Si [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) est installé, le plugin affiche une sonde dans la catégorie **Plugins** de la page de santé, du tableau de bord et de `tmonier:health:check`. Le plugin de santé n'est que suggéré : sans lui, rien n'est chargé et rien ne change.
+
+| Identifiant | Mesure | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `einvoice.transmitter` | configuration seule : le transmetteur est-il encore l'adaptateur nul, et une facture au moins est-elle journalisée | un transmetteur réel, ou l'adaptateur nul avec un journal vide | l'adaptateur nul avec au moins une facture journalisée (`not_transmitted`) | jamais |
+
+- Lecture seule : la seule requête est un test d'existence sur le journal (`LIMIT 1`), sans comptage par statut, sans migration ni index.
+- Le résumé ne porte aucun paramètre. Il n'y a pas de lien d'action : le plugin n'a pas de page d'administration.
+- Une sonde dont la requête échoue répond `unknown` (la cause va au journal, pas à la page).
+
 ## Développement
 
 L'application de test est configurée par `phpunit.xml.dist` et par l'environnement, pas par des fichiers `tests/TestApplication/.env*`. `phpunit` fonctionne sans variable dès que MySQL tourne sur le port 3351 ; pour les commandes console, exporter :

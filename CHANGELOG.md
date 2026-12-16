@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Health probe `einvoice.transmitter` for the [platform health plugin](https://github.com/thibmonier/sylius-platform-health-plugin): `ok` with a real transmitter or with the null transmitter and an empty log, `warning` with the null transmitter and at least one invoice logged. Configuration only, one `LIMIT 1` existence query, no migration, no index. The health plugin is only suggested (`suggest`), never required: the probe is loaded only when it is installed.
+
 ## [0.2.0] - 2026-10-24
 
 ### Added
