@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 - Health probe `einvoice.transmitter` for the [platform health plugin](https://github.com/thibmonier/sylius-platform-health-plugin): `ok` with a real transmitter or with the null transmitter and an empty log, `warning` with the null transmitter and at least one invoice logged. Configuration only, one `LIMIT 1` existence query, no migration, no index. The health plugin is only suggested (`suggest`), never required: the probe is loaded only when it is installed.
 
@@ -28,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Idempotent listener of `tmonier_facturx.invoice_generated`: a failing adapter or an unknown status is logged as `error` and never breaks the generation of the invoice.
 - `NullInvoiceTransmitter` (default) and `RecordingInvoiceTransmitter` test double.
 
-[Unreleased]: https://github.com/thibmonier/sylius-einvoice-transmission-plugin/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/thibmonier/sylius-einvoice-transmission-plugin/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/thibmonier/sylius-einvoice-transmission-plugin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/thibmonier/sylius-einvoice-transmission-plugin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/thibmonier/sylius-einvoice-transmission-plugin/releases/tag/v0.1.0
